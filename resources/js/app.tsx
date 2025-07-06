@@ -4,7 +4,6 @@ import "./bootstrap";
 
 const appName = import.meta.env.VITE_APP_NAME || "Laravel";
 
-// Lazy-load semua halaman di folder Pages (tanpa eager)
 const pages = import.meta.glob("./Pages/**/*.{ts,tsx}");
 
 createInertiaApp({
