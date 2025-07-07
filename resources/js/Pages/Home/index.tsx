@@ -10,7 +10,7 @@ const Hero = lazy(() => import("./Hero"));
 const About = lazy(() => import("./About"));
 const SignatureServices = lazy(() => import("./SignatureServices"));
 const Rooms = lazy(() => import("./Rooms"));
-const MembershipCTA = lazy(() => import("./MembershipCTA"));
+const MembershipCTA = lazy(() => import("@/Components/Elements/MembershipCTA"));
 const FindUs = lazy(() => import("./FindUs"));
 
 function Home({ title }: { title: string }) {
