@@ -8,7 +8,7 @@ import { lazy, Suspense } from "react";
 const Hero = lazy(() => import("./Hero"));
 const Galleries = lazy(() => import("./Galleries"));
 const Testimonial = lazy(() => import("./Testimonial"));
-const BecomeMember = lazy(() => import("./BecomeMember"));
+const MembershipCTA = lazy(() => import("@/Components/Elements/MembershipCTA"));
 const InfoList = lazy(() => import("./InfoList"));
 
 function Hotel({ title }: { title: string }) {
@@ -21,7 +21,7 @@ function Hotel({ title }: { title: string }) {
                 <Hero />
                 <Galleries />
                 <Testimonial />
-                <BecomeMember />
+                <MembershipCTA />
                 <InfoList />
             </Suspense>
         </>
