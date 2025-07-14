@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('guest_email');
             $table->date('check_in');
             $table->date('check_out');
-            $table->enum('status', ['pending', 'confirmed', 'cancelled'])->default('pending');
+            $table->enum('status', ['pending', 'approved', 'rejected'])->default('pending');
             $table->text('notes')->nullable();
             $table->timestamps();
         });

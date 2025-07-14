@@ -25,7 +25,7 @@ class BookingFactory extends Factory
             'guest_email' => $this->faker->safeEmail,
             'check_in' => $checkIn->format('Y-m-d'),
             'check_out' => $checkOut->format('Y-m-d'),
-            'status' => $this->faker->randomElement(['pending', 'confirmed', 'cancelled']),
+            'status' => $this->faker->randomElement(['pending', 'approved', 'rejected']),
             'notes' => $this->faker->boolean ? $this->faker->sentence : null,
         ];
     }

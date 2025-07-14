@@ -12,6 +12,6 @@ class RoomSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Models\Room::factory()->count(10)->create();
+        \App\Models\Room::factory()->count(9)->create();
     }
 }

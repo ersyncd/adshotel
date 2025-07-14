@@ -17,7 +17,10 @@ return new class extends Migration
             $table->string('slug')->unique();
             $table->text('description')->nullable();
             $table->integer('price');
+            $table->integer('size');
             $table->integer('capacity')->default(2);
+            $table->json('services')->nullable();
+            $table->enum('bedType', ['king', 'queen'])->default('queen');
             $table->enum('type', ['standard', 'deluxe', 'suite'])->default('standard');
             $table->enum('status', ['available', 'unavailable', 'maintenance'])->default('available');
             $table->string('image')->nullable();
