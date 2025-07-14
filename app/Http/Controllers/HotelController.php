@@ -9,7 +9,7 @@ class HotelController extends Controller
 {
     public function index()
     {
-        return Inertia::render('Hotel', [
+        return Inertia::render('Hotel/index', [
             'title' => 'Hotel'
         ]);
     }
