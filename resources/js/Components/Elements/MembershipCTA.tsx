@@ -1,4 +1,4 @@
-import { TextAnimate } from "@/Components/ui/text-animate";
+import { TextAnimate } from "@/components/ui/text-animate";
 
 function MembershipCTA() {
     return (
@@ -25,7 +25,7 @@ function MembershipCTA() {
                 </a>
             </div>
         </section>
-    )
+    );
 }
 
 export default MembershipCTA;

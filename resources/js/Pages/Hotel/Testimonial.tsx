@@ -1,5 +1,5 @@
-import { BlurFade } from "@/Components/ui/blur-fade";
-import { TextAnimate } from "@/Components/ui/text-animate";
+import { BlurFade } from "@/components/ui/blur-fade";
+import { TextAnimate } from "@/components/ui/text-animate";
 
 function Testimonial() {
     const testimonials = [
@@ -18,7 +18,7 @@ function Testimonial() {
     ];
 
     return (
-        <section className="relative z-10 bg-neutral-950 px-6 py-20 text-white md:px-12 lg:px-24">
+        <section className="relative z-10 px-6 py-20 text-white md:px-12 lg:px-24">
             <TextAnimate
                 className="mb-12 text-center text-3xl font-bold md:text-4xl"
                 animation="blurIn"

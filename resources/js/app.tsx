@@ -1,21 +1,18 @@
 import { createInertiaApp } from "@inertiajs/react";
 import { createRoot } from "react-dom/client";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "./bootstrap";
+
+const queryClient = new QueryClient();
 
 const appName = import.meta.env.VITE_APP_NAME || "Laravel";
 
-const pages = import.meta.glob("./Pages/**/*.{ts,tsx}");
+const pages = import.meta.glob("./pages/**/*.{ts,tsx}");
 
 createInertiaApp({
     title: (title) => `${title ? title : "[None]"} - ${appName}`,
-
     resolve: async (name) => {
-        const paths = [
-            `./Pages/${name}.tsx`,
-            `./Pages/${name}.ts`,
-            `./Pages/${name}/index.tsx`,
-            `./Pages/${name}/index.ts`,
-        ];
+        const paths = [`./pages/${name}.tsx`, `./pages/${name}.ts`];
 
         const match = paths.find((path) => path in pages);
         if (match) {
@@ -27,7 +24,6 @@ createInertiaApp({
 
         throw new Error(`❌ Page not found: ${name}`);
     },
-
     setup({
         el,
         App,
@@ -37,7 +33,11 @@ createInertiaApp({
         App: React.ComponentType<any>;
         props: any;
     }) {
-        createRoot(el).render(<App {...props} />);
+        createRoot(el).render(
+            <QueryClientProvider client={queryClient}>
+                <App {...props} />
+            </QueryClientProvider>,
+        );
     },
 
     progress: {

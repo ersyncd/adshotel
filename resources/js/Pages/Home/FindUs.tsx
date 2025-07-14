@@ -1,8 +1,8 @@
-import { TextAnimate } from "@/Components/ui/text-animate";
+import { TextAnimate } from "@/components/ui/text-animate";
 
 function FindUs() {
     return (
-        <section className="bg-neutral-950 px-6 py-20 text-white md:px-12 lg:px-24">
+        <section className="px-6 py-20 text-white md:px-12 lg:px-24">
             <div className="mb-8 text-center">
                 <TextAnimate
                     className="text-3xl font-bold md:text-4xl"
@@ -26,7 +26,7 @@ function FindUs() {
                 ></iframe>
             </div>
         </section>
-    )
+    );
 }
 
 export default FindUs;

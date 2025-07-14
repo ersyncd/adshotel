@@ -1,10 +1,6 @@
-import { BlurFade } from "@/Components/ui/blur-fade";
-import { TextAnimate } from "@/Components/ui/text-animate";
-import {
-    BedDouble,
-    Utensils,
-    StretchHorizontal,
-} from "lucide-react";
+import { BlurFade } from "@/components/ui/blur-fade";
+import { TextAnimate } from "@/components/ui/text-animate";
+import { BedDouble, Utensils, StretchHorizontal } from "lucide-react";
 
 function Hero() {
     const features = [
@@ -27,7 +23,6 @@ function Hero() {
             icon: StretchHorizontal,
         },
     ];
-
 
     return (
         <section className="relative z-10 min-h-screen space-y-16 pt-32 text-white md:px-12 lg:px-24">
@@ -69,13 +64,15 @@ function Hero() {
                                 offset={24}
                                 inView
                             >
-                                <Icon className="w-8 h-8" />
-                                <h3 className="text-xl font-semibold">{title}</h3>
+                                <Icon className="h-8 w-8" />
+                                <h3 className="text-xl font-semibold">
+                                    {title}
+                                </h3>
                                 <p className="text-sm text-white/80">
                                     {description}
                                 </p>
                             </BlurFade>
-                        )
+                        );
                     })}
                 </div>
             </div>

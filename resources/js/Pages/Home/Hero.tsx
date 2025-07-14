@@ -1,6 +1,6 @@
-import { HeroContent, HeroSection } from "@/Components/Elements";
-import { BlurFade } from "@/Components/ui/blur-fade";
-import { TextAnimate } from "@/Components/ui/text-animate";
+import { HeroContent, HeroSection } from "@/components/elements";
+import { BlurFade } from "@/components/ui/blur-fade";
+import { TextAnimate } from "@/components/ui/text-animate";
 
 function Hero() {
     return (
@@ -44,8 +44,8 @@ function Hero() {
                         delay={0.6}
                         once
                     >
-                        Discover exclusive deals and unforgettable stays
-                        with ADSHOTEL.
+                        Discover exclusive deals and unforgettable stays with
+                        ADSHOTEL.
                     </TextAnimate>
                 </div>
 
@@ -56,7 +56,7 @@ function Hero() {
                     inView
                 >
                     <button className="w-fit min-w-34 rounded-full bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow transition hover:bg-blue-700 lg:px-5 lg:py-2">
-                        View Services
+                        Booking
                     </button>
                     <button className="w-fit min-w-34 rounded-full border border-white/40 px-4 py-2 text-sm font-medium text-white/90 transition hover:bg-white/10 lg:px-5 lg:py-2">
                         Safety Promise
@@ -96,12 +96,12 @@ function Hero() {
                     inView
                     className="text-xs text-white/80 italic"
                 >
-                    "Hospitality is not just service – it’s an
-                    experience. Let us redefine your stay."
+                    "Hospitality is not just service – it’s an experience. Let
+                    us redefine your stay."
                 </BlurFade>
             </HeroContent>
         </HeroSection>
-    )
+    );
 }
 
 export default Hero;

@@ -1,16 +1,16 @@
-import SuspendLoading from "@/Components/Elements/SuspendLoading";
-import MainLayout from "@/Layouts/MainLayout";
+import SuspendLoading from "@/components/elements/SuspendLoading";
+import MainLayout from "@/components/layouts/MainLayout";
 import { Suspense, lazy } from "react";
 import { Head } from "@inertiajs/react";
-import { HeroBackground } from "@/Components/Background";
-import { withLayout } from "@/Layouts/withLayout";
-import { HeroWrapper } from "@/Components/Elements";
+import { HeroBackground } from "@/components/elements/background";
+import { withLayout } from "@/components/layouts/withLayout";
+import { HeroWrapper } from "@/components/elements";
 
 const Hero = lazy(() => import("./Hero"));
 const About = lazy(() => import("./About"));
 const SignatureServices = lazy(() => import("./SignatureServices"));
 const Rooms = lazy(() => import("./Rooms"));
-const MembershipCTA = lazy(() => import("@/Components/Elements/MembershipCTA"));
+const MembershipCTA = lazy(() => import("@/components/elements/MembershipCTA"));
 const FindUs = lazy(() => import("./FindUs"));
 
 function Home({ title }: { title: string }) {
@@ -33,4 +33,4 @@ function Home({ title }: { title: string }) {
     );
 }
 
-export default withLayout(Home, (page) => <MainLayout>{page}</MainLayout>);
+export default withLayout(Home, (page) => <MainLayout children={page} />);

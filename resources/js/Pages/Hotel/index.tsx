@@ -1,14 +1,14 @@
-import MainLayout from "@/Layouts/MainLayout";
-import SuspendLoading from "@/Components/Elements/SuspendLoading";
+import MainLayout from "@/components/layouts/MainLayout";
+import SuspendLoading from "@/components/elements/SuspendLoading";
 import { Head } from "@inertiajs/react";
-import { HeroBackground } from "@/Components/Background";
-import { withLayout } from "@/Layouts/withLayout";
+import { HeroBackground } from "@/components/elements/background";
+import { withLayout } from "@/components/layouts/withLayout";
 import { lazy, Suspense } from "react";
 
 const Hero = lazy(() => import("./Hero"));
 const Galleries = lazy(() => import("./Galleries"));
 const Testimonial = lazy(() => import("./Testimonial"));
-const MembershipCTA = lazy(() => import("@/Components/Elements/MembershipCTA"));
+const MembershipCTA = lazy(() => import("@/components/elements/MembershipCTA"));
 const InfoList = lazy(() => import("./InfoList"));
 
 function Hotel({ title }: { title: string }) {
@@ -28,4 +28,4 @@ function Hotel({ title }: { title: string }) {
     );
 }
 
-export default withLayout(Hotel, (page) => <MainLayout>{page}</MainLayout>);
+export default withLayout(Hotel, (page) => <MainLayout children={page} />);

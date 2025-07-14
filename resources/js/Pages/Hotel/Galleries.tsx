@@ -1,5 +1,5 @@
-import { BlurFade } from "@/Components/ui/blur-fade";
-import { TextAnimate } from "@/Components/ui/text-animate";
+import { BlurFade } from "@/components/ui/blur-fade";
+import { TextAnimate } from "@/components/ui/text-animate";
 import useIsMobile from "@/lib/use-media";
 import { useState } from "react";
 
@@ -44,7 +44,7 @@ function Galleries() {
     );
 
     return (
-        <section className="relative z-10 min-h-screen space-y-12 bg-neutral-950 px-6 py-20 text-white backdrop-blur-sm md:px-12 lg:px-24">
+        <section className="relative z-10 min-h-screen space-y-12 px-6 py-20 text-white backdrop-blur-sm md:px-12 lg:px-24">
             <TextAnimate
                 className="text-center text-3xl font-bold md:text-4xl"
                 animation="blurIn"
@@ -63,11 +63,11 @@ function Galleries() {
                         delay={0.4 + 0.2 * i}
                         inView
                     >
-                        <span className="absolute z-10 w-full text-center text-6xl font-extrabold text-balance duration-200 ease-in group-hover:text-transparent lg:text-7xl">
+                        <span className="absolute z-10 w-full cursor-default text-center text-6xl font-extrabold text-balance duration-200 ease-in group-hover:text-transparent lg:text-7xl">
                             {title}
                         </span>
                         <img
-                            src={`/images/galleries/${thumbnail}`}
+                            src={`images/galleries/${thumbnail}`}
                             alt={thumbnail}
                             className="z-0 h-64 w-full object-cover brightness-50 transition-transform duration-500 group-hover:scale-105 group-hover:brightness-[60%]"
                             loading="lazy"
