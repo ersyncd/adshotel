@@ -12,18 +12,46 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\DatePicker;
 
 class BookingResource extends Resource
 {
     protected static ?string $model = Booking::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-calendar-days';
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-                //
+                Select::make('room_id')
+                    ->relationship('room', 'name')
+                    ->required(),
+                TextInput::make('guest_name')
+                    ->required()
+                    ->maxLength(255),
+                TextInput::make('guest_email')
+                    ->required()
+                    ->email()
+                    ->maxLength(255),
+                DatePicker::make('check_in')
+                    ->required(),
+                DatePicker::make('check_out')
+                    ->required(),
+                Select::make('status')
+                    ->options([
+                        'pending' => 'Pending',
+                        'approved' => 'Approved',
+                        'rejected' => 'Rejected',
+                    ])
+                    ->default('pending')
+                    ->required(),
+                Textarea::make('notes')
+                    ->maxLength(65535)
+                    ->nullable(),
             ]);
     }
 
@@ -48,8 +76,8 @@ class BookingResource extends Resource
                     ->badge()
                     ->color(fn($state) => match ($state) {
                         'pending' => 'primary',
-                        'confirmed' => 'success',
-                        'cancelled' => 'danger',
+                        'approved' => 'success',
+                        'rejected' => 'danger',
                         default => 'secondary',
                     }),
             ])

@@ -8,5 +8,22 @@ use Illuminate\Database\Eloquent\Model;
 class Room extends Model
 {
     use HasFactory;
-    //
+
+    protected $casts = [
+        'services' => 'array'
+    ];
+
+    protected $fillable = [
+        'name',
+        'slug',
+        'description',
+        'price',
+        'size',
+        'capacity',
+        'services',
+        'bedType',
+        'type',
+        'status',
+        'image',
+    ];
 }

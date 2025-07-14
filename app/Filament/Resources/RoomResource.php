@@ -12,18 +12,84 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\TextArea;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\FileUpload;
 
 class RoomResource extends Resource
 {
     protected static ?string $model = Room::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-building-office';
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-                //
+                TextInput::make('name')
+                    ->required()
+                    ->maxLength(255),
+                TextInput::make('slug')
+                    ->required()
+                    ->unique(ignoreRecord: true)
+                    ->maxLength(255),
+                Textarea::make('description')
+                    ->maxLength(65535),
+                TextInput::make('price')
+                    ->required()
+                    ->numeric(),
+                TextInput::make('size')
+                    ->required()
+                    ->numeric(),
+                TextInput::make('capacity')
+                    ->required()
+                    ->numeric()
+                    ->default(2),
+                TextInput::make('services')
+                    ->label('Services')
+                    ->dehydrateStateUsing(function (mixed $state): ?array {
+                        if (empty($state)) return null;
+
+                        if (is_array($state)) {
+                            return array_values(array_filter(array_map('trim', $state)));
+                        }
+
+                        $items = array_filter(array_map('trim', preg_split('/\s*,\s*/', $state)));
+
+                        return array_values($items);
+                    })
+                    ->nullable(),
+                Select::make('bedType')
+                    ->options([
+                        'king' => 'King',
+                        'queen' => 'Queen',
+                    ])
+                    ->required()
+                    ->default('queen'),
+                Select::make('type')
+                    ->options([
+                        'standard' => 'Standard',
+                        'deluxe' => 'Deluxe',
+                        'suite' => 'Suite',
+                    ])
+                    ->required()
+                    ->default('standard'),
+                Select::make('status')
+                    ->options([
+                        'available' => 'Available',
+                        'unavailable' => 'Unavailable',
+                        'maintenance' => 'Maintenance',
+                    ])
+                    ->required()
+                    ->default('available'),
+                FileUpload::make('image')
+                    ->acceptedFileTypes(['image/webp', 'image/avif'])
+                    ->directory('/images/rooms')
+                    ->maxSize(1024)
+                    ->image()
+                    ->nullable()
+                    ->columnSpan(2),
             ]);
     }
 
@@ -31,10 +97,21 @@ class RoomResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('name')->sortable()->searchable(),
+                Tables\Columns\TextColumn::make('name')
+                    ->sortable()
+                    ->searchable(),
                 Tables\Columns\TextColumn::make('type'),
-                Tables\Columns\TextColumn::make('status'),
-                Tables\Columns\TextColumn::make('price'),
+                Tables\Columns\TextColumn::make('status')
+                    ->formatStateUsing(fn($state) => ucfirst($state))
+                    ->badge()
+                    ->color(fn($state) => match ($state) {
+                        'available' => 'success',
+                        'unavailable' => 'danger',
+                        'maintenance' => 'warning',
+                        default => 'secondary',
+                    }),
+                Tables\Columns\TextColumn::make('price')
+                    ->formatStateUsing(fn($state) => 'Rp ' . number_format($state, 2, ',', '.')),
             ])
             ->filters([
                 //
