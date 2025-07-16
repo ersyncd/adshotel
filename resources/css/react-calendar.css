@@ -1,0 +1,114 @@
+.rdrCalendarWrapper {
+    width: 100%;
+  background-color: oklch(20.5% 0 0) !important;
+  color: white !important;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+}
+
+.rdrMonthAndYearWrapper,
+.rdrMonths {
+  background-color: oklch(20.5% 0 0) !important;
+  color: white !important;
+}
+
+.rdrDateDisplayWrapper {
+  background-color: oklch(20.5% 0 0) !important;
+  border: none !important;
+}
+
+.rdrDateInput input {
+  background-color: oklch(26.9% 0 0) !important;
+  color: white !important;
+  border: none !important;
+}
+
+.rdrDay {
+  background-color: oklch(26.9% 0 0) !important;
+  color: white !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.rdrDay:not(.rdrDayDisabled):hover {
+  background-color: oklch(35% 0 0) !important;
+}
+
+.rdrDay:not(.rdrDayDisabled):hover .rdrDayNumber span {
+  color: white !important;
+}
+
+.rdrDayDisabled {
+  background-color: oklch(30% 0 0) !important;
+  cursor: not-allowed;
+}
+
+.rdrDayDisabled span,
+.rdrDayDisabled span span {
+  color: oklch(57.7% 0.245 27.325)!important;
+  opacity: 0.9;
+}
+
+.rdrInRange,
+.rdrDayInPreview,
+.rdrDayStartPreview,
+.rdrDayEndPreview {
+  background-color: oklch(50% 0.05 240) !important;
+  color: white !important;
+}
+
+.rdrDayStartOfRange,
+.rdrDayEndOfRange,
+.rdrDaySelected {
+  background-color: oklch(65% 0.1 240) !important;
+  color: white !important;
+  border-radius: 0.3rem;
+}
+
+.rdrDayNumber span {
+  color: white !important;
+}
+
+.rdrDayToday span::after {
+  background: oklch(80% 0.15 240) !important;
+}
+
+.rdrNextPrevButton {
+  filter: brightness(1.3);
+}
+
+.rdrNextPrevButton:hover {
+  background-color: oklch(35% 0 0 / 0.3) !important;
+}
+
+.rdrDay.booking-conflict {
+  background-color: oklch(60% 0.2 30) !important;
+  color: white !important;
+}
+
+.rdrDayStartPreview,
+.rdrDayInPreview,
+.rdrDayEndPreview {
+  background-color: transparent !important;
+  border: 1px solid oklch(65% 0.1 240 / 0.5) !important;
+  box-sizing: border-box;
+}
+
+.rdrDay.rdrDayHovered {
+  background-color: transparent !important;
+  box-sizing: border-box;
+}
+
+.rdrDay.rdrDayHovered .rdrDayNumber span,
+.rdrDayStartPreview .rdrDayNumber span,
+.rdrDayInPreview .rdrDayNumber span,
+.rdrDayEndPreview .rdrDayNumber span {
+  color: white !important;
+}
+
+.rdrMonths{
+    justify-content: space-evenly;
+}
+
+.rdrNextPrevButton {
+    background-color: oklch(20% 0 0) !important;
+}

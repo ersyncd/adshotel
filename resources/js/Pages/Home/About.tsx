@@ -11,13 +11,10 @@ function About() {
                     as="h2"
                     once
                 >
-                    Experience Redefined
+                    About Us
                 </TextAnimate>
                 <p className="text-base text-white/80 md:text-lg">
-                    ADSHotel is more than just a place to stay — it's a
-                    lifestyle destination. Whether you're here for business,
-                    pleasure, or both, we provide the perfect blend of comfort,
-                    style, and service.
+                    ADSHotel is your gateway to exceptional hospitality in the heart of the city. We combine modern elegance with warm, personalized service to create memorable experiences for every guest. Whether you're traveling for business, leisure, or a special occasion, our thoughtfully designed spaces and dedicated team ensure your stay is comfortable, convenient, and inspiring.
                 </p>
             </div>
         </section>

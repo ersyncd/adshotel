@@ -3,7 +3,7 @@ import MainLayout from "@/components/layouts/MainLayout";
 import { withLayout } from "@/components/layouts/withLayout";
 import { cn } from "@/lib/utils";
 import { Room } from "@/types/Room";
-import { Head } from "@inertiajs/react";
+import { Head, Link } from "@inertiajs/react";
 import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
 
@@ -27,21 +27,21 @@ function RoomDetails({ title, room }: RoomDetailsProps) {
             />
 
             <section className="relative h-10 min-h-screen w-full backdrop-blur-sm">
+                <button
+                    type="button"
+                    className="group absolute top-4 left-4 z-10 cursor-pointer"
+                    onClick={() =>
+                        window.history.length > 1
+                            ? window.history.back()
+                            : window.location.assign("/rooms")
+                    }
+                    aria-label="Go back"
+                >
+                    <ArrowLeft className="h-8 w-8 rounded-full bg-white stroke-black p-1 duration-200 ease-in group-hover:scale-105" />
+                </button>
                 <div className="flex h-screen items-center justify-center lg:p-4">
                     <div className="flex h-full w-full flex-col overflow-hidden shadow lg:max-h-[60vh] lg:max-w-4xl lg:flex-row lg:rounded-2xl">
                         <div className="relative w-full">
-                            <button
-                                type="button"
-                                className="group absolute top-4 left-4 z-10 cursor-pointer"
-                                onClick={() =>
-                                    window.history.length > 1
-                                        ? window.history.back()
-                                        : window.location.assign("/rooms")
-                                }
-                                aria-label="Go back"
-                            >
-                                <ArrowLeft className="h-8 w-8 rounded-full bg-white stroke-black p-1 duration-200 ease-in group-hover:scale-105" />
-                            </button>
                             <img
                                 src={`/storage/${room.image}`}
                                 alt={room.name}
@@ -109,7 +109,7 @@ function RoomDetails({ title, room }: RoomDetailsProps) {
                                     </li>
                                     <li>
                                         <span className="text-neutral-500">
-                                            Capacity
+                                            Max Capacity
                                         </span>
                                         <br />
                                         <span className="font-medium">
@@ -122,7 +122,7 @@ function RoomDetails({ title, room }: RoomDetailsProps) {
                                             Status
                                         </span>
                                         <br />
-                                        <span className="font-medium capitalize">
+                                        <span className={cn("font-medium capitalize px-2 py-1 rounded-full text-xs", (room.status == "available" ? "bg-green-500/10 text-green-600 ring ring-green-600" : (room.status === "unavailable" ? "bg-red-500/10 text-red-600 ring ring-red-600" : "bg-yellow-500/10 text-yellow-600 ring ring-yellow-600")))}>
                                             {room.status}
                                         </span>
                                     </li>
@@ -162,15 +162,15 @@ function RoomDetails({ title, room }: RoomDetailsProps) {
                             </div>
 
                             <div className="shadow-t absolute inset-x-0 bottom-0 z-10 flex w-full justify-between gap-4 bg-white/90 p-4 backdrop-blur-sm">
-                                <button
-                                    type="button"
-                                    className="w-full rounded-full bg-blue-600 px-4 py-2 font-semibold text-white transition hover:bg-blue-700 lg:px-8 cursor-pointer"
+                                <Link
+                                    href={room.slug + "/create"}
+                                    className="w-full rounded-full text-center bg-blue-600 px-4 py-2 font-semibold text-white transition hover:bg-blue-700 lg:px-8 cursor-pointer"
                                 >
                                     Book Now
-                                </button>
+                                </Link>
                                 <button
                                     type="button"
-                                    className="w-full rounded-full border border-blue-500 bg-white px-4 py-2 font-semibold text-blue-600 transition hover:bg-blue-50 lg:px-8 cursor-pointer"
+                                    className="w-full rounded-full text-center border border-blue-500 bg-white px-4 py-2 font-semibold text-blue-600 transition hover:bg-blue-50 lg:px-8 cursor-pointer"
                                 >
                                     Consultation
                                 </button>

@@ -17,7 +17,7 @@ export default function MainLayout({
     return (
         <div className="relative">
             {showHeader && <Header />}
-            <main className="relative min-h-screen w-full bg-neutral-950">
+            <main className="relative min-h-screen w-full bg-neutral-950 text-white">
                 {children}
             </main>
             {showFooter && <Footer />}

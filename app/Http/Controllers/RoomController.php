@@ -19,7 +19,19 @@ class RoomController extends Controller
     {
         $room = Room::where('slug', $slug)->firstOrFail();
 
-        return Inertia::render('Rooms/RoomDetails', [
+        return Inertia::render('Rooms/Detail/index', [
+            'title' => $room->name,
+            'room' => $room,
+            'showHeader' => false,
+            'showFooter' => false,
+        ]);
+    }
+
+    public function create($slug)
+    {
+        $room = Room::where('slug', $slug)->firstOrFail();
+
+        return Inertia::render('Rooms/Create/index', [
             'title' => $room->name,
             'room' => $room,
             'showHeader' => false,

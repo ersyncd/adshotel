@@ -8,7 +8,7 @@ type TextAreaProps = {
     delay?: number;
 } & TextareaHTMLAttributes<HTMLTextAreaElement>;
 
-export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
+export const TextareaWithBlur = forwardRef<HTMLTextAreaElement, TextAreaProps>(
     ({ children, className, delay, ...props }, ref) => {
         return (
             <label className="relative flex">
@@ -31,4 +31,4 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
     },
 );
 
-TextArea.displayName = "TextArea";
+TextareaWithBlur.displayName = "TextareaWithBlur";

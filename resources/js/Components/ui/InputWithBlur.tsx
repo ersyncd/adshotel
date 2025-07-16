@@ -3,15 +3,16 @@ import { cn } from "@/lib/utils";
 import { forwardRef, InputHTMLAttributes, ReactNode } from "react";
 
 type InputProps = {
-    children: ReactNode;
+    children?: ReactNode;
     className?: string;
     delay?: number;
+    hidden?: boolean;
 } & InputHTMLAttributes<HTMLInputElement>;
 
-export const Input = forwardRef<HTMLInputElement, InputProps>(
-    ({ children, className, delay, ...props }, ref) => {
+export const InputWithBlur = forwardRef<HTMLInputElement, InputProps>(
+    ({ children, className, delay, hidden = false, ...props }, ref) => {
         return (
-            <label className="relative w-full h-full">
+            <label className="relative w-full h-full" hidden={hidden}>
                 <BlurFade direction="right" delay={delay}>
                     <input
                         ref={ref}
@@ -31,4 +32,4 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     },
 );
 
-Input.displayName = "Input";
+InputWithBlur.displayName = "InputWithBlur";

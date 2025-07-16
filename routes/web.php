@@ -8,6 +8,7 @@ use App\Http\Controllers\RootController;
 
 Route::get('/', [RootController::class, 'index']);
 Route::get('/hotel', [HotelController::class, 'index']);
-Route::get('/rooms/{slug}', [RoomController::class, 'show']);
 Route::get('/rooms', [RoomController::class, 'index']);
+Route::get('/rooms/{slug}', [RoomController::class, 'show']);
+Route::get('/rooms/{slug}/create', [RoomController::class, 'create']);
 Route::get('/contact', [ContactController::class, 'index']);

@@ -98,8 +98,8 @@ function Rooms({ title }: { title: string }) {
                         <div className="flex w-full max-w-lg">
                             <input
                                 type="text"
-                                id="search"
-                                name="search"
+                                id="search-rooms"
+                                name="search-rooms"
                                 className="bg-inherit px-4 py-2 rounded-l-full border-none outline-none ring ring-neutral-800 w-full max-w-md"
                                 onChange={handleSearch}
                             />

@@ -4,8 +4,8 @@ import { BlurFade } from "@/components/ui/blur-fade";
 import { TextAnimate } from "@/components/ui/text-animate";
 import { Head } from "@inertiajs/react";
 import { SendHorizonal } from "lucide-react";
-import { Input } from "./Input";
-import { TextArea } from "./TextArea";
+import { InputWithBlur } from "@/components/ui/InputWithBlur";
+import { TextareaWithBlur } from "@/components/ui/TextareaWithBlur";
 import { Instagram, LinkedIn, Whatsapp } from "@/components/icons";
 
 function Contact({ title }: { title: string }) {
@@ -34,7 +34,7 @@ function Contact({ title }: { title: string }) {
                         method="post"
                         className="flex flex-col space-y-6 lg:space-y-10"
                     >
-                        <Input
+                        <InputWithBlur
                             type="text"
                             id="name"
                             name="name"
@@ -42,10 +42,10 @@ function Contact({ title }: { title: string }) {
                             delay={0.1 * 1}
                         >
                             Name
-                        </Input>
+                        </InputWithBlur>
 
                         <div className="flex flex-col lg:flex-row w-full space-y-6 lg:space-y-0 lg:space-x-4">
-                            <Input
+                            <InputWithBlur
                                 type="text"
                                 id="subject"
                                 name="subject"
@@ -53,8 +53,8 @@ function Contact({ title }: { title: string }) {
                                 delay={0.1 * 2}
                             >
                                 Subject
-                            </Input>
-                            <Input
+                            </InputWithBlur>
+                            <InputWithBlur
                                 type="email"
                                 id="email"
                                 name="email"
@@ -62,10 +62,10 @@ function Contact({ title }: { title: string }) {
                                 delay={0.1 * 3}
                             >
                                 Email
-                            </Input>
+                            </InputWithBlur>
                         </div>
 
-                        <TextArea
+                        <TextareaWithBlur
                             id="message"
                             name="message"
                             autoComplete="message"
@@ -73,7 +73,7 @@ function Contact({ title }: { title: string }) {
                             delay={0.1 * 4}
                         >
                             Message
-                        </TextArea>
+                        </TextareaWithBlur>
 
                         <BlurFade
                             direction="right"
