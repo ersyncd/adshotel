@@ -7,7 +7,7 @@ const queryClient = new QueryClient();
 
 const appName = import.meta.env.VITE_APP_NAME || "Laravel";
 
-const pages = import.meta.glob("./pages/**/*.{ts,tsx}");
+const pages = import.meta.glob("./pages/**/*.{ts,tsx}", { eager: false });
 
 createInertiaApp({
     title: (title) => `${title ? title : "[None]"} - ${appName}`,

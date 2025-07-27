@@ -65,6 +65,7 @@ class UserResource extends Resource
                 IconColumn::make('is_approved')
                     ->boolean(),
             ])
+            ->defaultSort('updated_at', 'desc')
             ->filters([
                 //
             ])

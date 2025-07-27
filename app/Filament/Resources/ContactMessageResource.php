@@ -6,9 +6,14 @@ use App\Filament\Resources\ContactMessageResource\Pages;
 use App\Filament\Resources\ContactMessageResource\RelationManagers;
 use App\Models\ContactMessage;
 use Filament\Forms;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
+use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
@@ -23,7 +28,19 @@ class ContactMessageResource extends Resource
     {
         return $form
             ->schema([
-                //
+                TextInput::make('name')
+                    ->required()
+                    ->maxLength(255),
+                TextInput::make('email')
+                    ->email()
+                    ->required()
+                    ->maxLength(255),
+                TextInput::make('subject')
+                    ->maxLength(255),
+                Textarea::make('message')
+                    ->required(),
+                Toggle::make('is_read')
+                    ->label('Read?'),
             ]);
     }
 
@@ -31,14 +48,14 @@ class ContactMessageResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('name')->searchable(),
-                Tables\Columns\TextColumn::make('email'),
-                Tables\Columns\TextColumn::make('subject')->limit(20),
-                Tables\Columns\TextColumn::make('message')->limit(50),
-                Tables\Columns\IconColumn::make('is_read')
+                TextColumn::make('name')->searchable(),
+                TextColumn::make('email'),
+                TextColumn::make('subject')->limit(20),
+                TextColumn::make('message')->limit(50),
+                IconColumn::make('is_read')
                     ->boolean()
                     ->label('Read?'),
-                Tables\Columns\TextColumn::make('created_at')->since(),
+                TextColumn::make('created_at')->since(),
 
             ])
             ->defaultSort('created_at', 'desc')

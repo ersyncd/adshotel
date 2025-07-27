@@ -5,6 +5,10 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Booking;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\BookingMail;
+use App\Models\Room;
+use Carbon\Carbon;
 
 class BookingController extends Controller
 {
@@ -21,11 +25,57 @@ class BookingController extends Controller
             'guest_email' => 'required|email|max:255',
             'check_in' => 'required|date',
             'check_out' => 'required|date|after:check_in',
-            // 'status' => 'required|string|max:50',
-            // 'notes' => 'nullable|string',
         ]);
 
+        $overlap = Booking::where('room_id', $validated['room_id'])
+            ->where(function ($query) use ($validated) {
+                $query->whereBetween('check_in', [$validated['check_in'], $validated['check_out']])
+                    ->orWhereBetween('check_out', [$validated['check_in'], $validated['check_out']])
+                    ->orWhere(function ($query) use ($validated) {
+                        $query->where('check_in', '<=', $validated['check_in'])
+                            ->where('check_out', '>=', $validated['check_out']);
+                    });
+            })
+            ->exists();
+
+        if ($overlap) {
+            return response()->json(['error' => 'The selected dates are already booked for this room.'], 422);
+        }
+
         $booking = Booking::create($validated);
+
+        if ($booking) {
+            $room = Room::where('id', $request->room_id)->firstOrFail();
+
+            $checkIn = Carbon::parse($booking->check_in);
+            $checkOut = Carbon::parse($booking->check_out);
+            $nights = $checkIn->diffInDays($checkOut);
+            $pricePerNight = $room->price;
+            $totalPrice = $nights * $pricePerNight;
+
+            $bookingDto = [
+                'room_id' => $booking->room_id,
+                'booking_id' => $booking->id,
+                'guest_name' => $booking->guest_name,
+                'guest_email' => $booking->guest_email,
+                'check_in' => $booking->check_in,
+                'check_out' => $booking->check_out,
+                'status' => $booking->status,
+                'nights' => $nights,
+                'total_price' => $totalPrice,
+                'room' => [
+                    'name' => $room->name,
+                    'price' => $room->price,
+                    'size' => $room->size,
+                    'capacity' => $room->capacity,
+                    'services' => $room->services,
+                    'bedType' => $room->bedType,
+                    'type' => $room->type,
+                ]
+            ];
+
+            Mail::to($request->guest_email)->send(new BookingMail($bookingDto));
+        }
 
         return response()->json($booking, 201);
     }

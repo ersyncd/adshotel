@@ -38,15 +38,15 @@ class RoomFactory extends Factory
             'type' => $this->faker->randomElement(['standard', 'deluxe', 'suite']),
             'status' => $this->faker->randomElement(['available', 'unavailable', 'maintenance']),
             'image' => $this->faker->randomElement([
-                'luxury-hotel-reception-hall-lounge-restaurant-with-high-ceiling.webp',
-                'modern-luxury-hotel-office-reception-lounge-with-meeting-room.webp',
-                'modern-studio-apartment-design-with-bedroom-living-space.webp',
-                'vecteezy_a-hotel-room-with-a-view-of-the-city-ai-generated_34293954.webp',
-                'vecteezy_a-hotel-room-with-candles-lit-around-the-bed-ai-generated_31870921.webp',
-                'vecteezy_a-room-in-a-hotel-or-bedroom_28217902.webp',
-                'vecteezy_comfortable-pillow-decoration-on-bed-in-hotel-bedroom_2880862.webp',
-                'vecteezy_modern-bedroom-interior-design-in-apartment-or-house-with_26600308.webp',
-                'vecteezy_modern-hotel-interior_3585698.webp'
+                'images/rooms/luxury-hotel-reception-hall-lounge-restaurant-with-high-ceiling.webp',
+                'images/rooms/modern-luxury-hotel-office-reception-lounge-with-meeting-room.webp',
+                'images/rooms/modern-studio-apartment-design-with-bedroom-living-space.webp',
+                'images/rooms/vecteezy_a-hotel-room-with-a-view-of-the-city-ai-generated_34293954.webp',
+                'images/rooms/vecteezy_a-hotel-room-with-candles-lit-around-the-bed-ai-generated_31870921.webp',
+                'images/rooms/vecteezy_a-room-in-a-hotel-or-bedroom_28217902.webp',
+                'images/rooms/vecteezy_comfortable-pillow-decoration-on-bed-in-hotel-bedroom_2880862.webp',
+                'images/rooms/vecteezy_modern-bedroom-interior-design-in-apartment-or-house-with_26600308.webp',
+                'images/rooms/vecteezy_modern-hotel-interior_3585698.webp'
             ]),
         ];
     }

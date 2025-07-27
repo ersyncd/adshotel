@@ -11,7 +11,8 @@ class RoomController extends Controller
 {
     public function index(): object
     {
-        $rooms = Cache::remember('rooms.all', 60 * 60, function () {
+        $minute = 5;
+        $rooms = Cache::remember('rooms.all', 60 * $minute, function () {
             return Room::all();
         });
 

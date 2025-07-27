@@ -16,6 +16,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\DatePicker;
+use Filament\Tables\Columns\TextColumn;
 
 class BookingResource extends Resource
 {
@@ -59,18 +60,22 @@ class BookingResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('guest_name')->searchable(),
-                Tables\Columns\TextColumn::make('guest_email')->searchable(),
-                Tables\Columns\TextColumn::make('room.name')
+                TextColumn::make('guest_name')
+                    ->label('Name')
+                    ->searchable(),
+                TextColumn::make('guest_email')
+                    ->label('Email')
+                    ->searchable(),
+                TextColumn::make('room.name')
                     ->label('Room')
                     ->sortable(),
-                Tables\Columns\TextColumn::make('check_in')
+                TextColumn::make('check_in')
                     ->date()
                     ->label('Check In'),
-                Tables\Columns\TextColumn::make('check_out')
+                TextColumn::make('check_out')
                     ->date()
                     ->label('Check Out'),
-                Tables\Columns\TextColumn::make('status')
+                TextColumn::make('status')
                     ->label('Status')
                     ->formatStateUsing(fn($state) => ucfirst($state))
                     ->badge()
@@ -81,6 +86,7 @@ class BookingResource extends Resource
                         default => 'secondary',
                     }),
             ])
+            ->defaultSort('updated_at', 'desc')
             ->filters([
                 //
             ])

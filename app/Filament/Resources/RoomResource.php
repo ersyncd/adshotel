@@ -13,7 +13,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\TextArea;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\FileUpload;
 
@@ -33,9 +33,23 @@ class RoomResource extends Resource
                 TextInput::make('slug')
                     ->required()
                     ->unique(ignoreRecord: true)
-                    ->maxLength(255),
+                    ->dehydrateStateUsing(function ($state, $get) {
+                        $name = $get('name');
+                        $type = $get('type');
+                        $bedType = $get('bedType');
+                        if (empty($name) || empty($type) || empty($bedType)) {
+                            return $state;
+                        }
+                        $slug = strtolower(
+                            preg_replace('/[^a-z0-9]+/', '-', "{$name}-{$type}-{$bedType}")
+                        );
+                        return trim($slug, '-');
+                    })
+                    ->placeholder('(Optional): Automatic fill if empty')
+                    ->maxLength(255)
+                    ->nullable(),
                 Textarea::make('description')
-                    ->maxLength(65535),
+                    ->maxLength(1000),
                 TextInput::make('price')
                     ->required()
                     ->numeric(),
@@ -85,11 +99,11 @@ class RoomResource extends Resource
                     ->default('available'),
                 FileUpload::make('image')
                     ->acceptedFileTypes(['image/webp', 'image/avif'])
-                    ->directory('/images/rooms')
+                    ->disk('public')
+                    ->directory('images/rooms')
                     ->maxSize(1024)
                     ->image()
                     ->nullable()
-                    ->columnSpan(2),
             ]);
     }
 
@@ -113,6 +127,7 @@ class RoomResource extends Resource
                 Tables\Columns\TextColumn::make('price')
                     ->formatStateUsing(fn($state) => 'Rp ' . number_format($state, 2, ',', '.')),
             ])
+            ->defaultSort('updated_at', 'desc')
             ->filters([
                 //
             ])
