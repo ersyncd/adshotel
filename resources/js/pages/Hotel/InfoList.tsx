@@ -35,14 +35,14 @@ function InfoList() {
             </TextAnimate>
             <div className="grid grid-cols-1 gap-10 text-sm text-white/80 md:grid-cols-2">
                 {infoList.map(({ title, content }, i) => (
-                    <div key={i} className="p-6 group">
+                    <div key={i} className="group p-6">
                         <h3 className="mb-2 font-semibold text-white">
                             {title}
                         </h3>
                         <p className="whitespace-pre-line">{content}</p>
-                        <div className="relative w-full h-[1px] bg-white/20 my-6 flex items-center">
-                            <div className="w-0 h-full group-hover:w-full bg-gradient-to-r from-blue-600 to-purple-600 duration-700 ease-out"></div>
-                            <div className="w-2 h-2 bg-blue-600 rounded-full group-hover:bg-purple-600 duration-1000 ease-in-out"></div>
+                        <div className="relative my-6 flex h-[1px] w-full items-center bg-white/20">
+                            <div className="h-full w-0 bg-gradient-to-r from-blue-600 to-purple-600 duration-700 ease-out group-hover:w-full"></div>
+                            <div className="h-2 w-2 rounded-full bg-blue-600 duration-1000 ease-in-out group-hover:bg-purple-600"></div>
                         </div>
                     </div>
                 ))}

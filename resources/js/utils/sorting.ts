@@ -6,7 +6,11 @@ type sortingRoomsProps = {
     order?: "asc" | "desc";
 };
 
-const sortingRooms = ({ rooms, by = "date", order = "desc" }: sortingRoomsProps) => {
+const sortingRooms = ({
+    rooms,
+    by = "date",
+    order = "desc",
+}: sortingRoomsProps) => {
     return [...rooms].sort((a, b) => {
         let result = 0;
         switch (by) {

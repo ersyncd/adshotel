@@ -12,7 +12,7 @@ type InputProps = {
 export const InputWithBlur = forwardRef<HTMLInputElement, InputProps>(
     ({ children, className, delay, hidden = false, ...props }, ref) => {
         return (
-            <label className="relative w-full h-full" hidden={hidden}>
+            <label className="relative h-full w-full" hidden={hidden}>
                 <BlurFade direction="right" delay={delay}>
                     <input
                         ref={ref}

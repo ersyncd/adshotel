@@ -26,21 +26,22 @@ function RoomDetails({ title, room }: RoomDetailsProps) {
                 contrast={110}
             />
 
+            <button
+                type="button"
+                className="group fixed top-4 left-4 z-10 cursor-pointer"
+                onClick={() =>
+                    window.history.length > 1
+                        ? window.history.back()
+                        : window.location.assign("/rooms")
+                }
+                aria-label="Go back"
+            >
+                <ArrowLeft className="h-8 w-8 rounded-full bg-white stroke-black p-1 duration-200 ease-in group-hover:scale-105" />
+            </button>
+
             <section className="relative h-10 min-h-screen w-full backdrop-blur-sm">
-                <button
-                    type="button"
-                    className="group absolute top-4 left-4 z-10 cursor-pointer"
-                    onClick={() =>
-                        window.history.length > 1
-                            ? window.history.back()
-                            : window.location.assign("/rooms")
-                    }
-                    aria-label="Go back"
-                >
-                    <ArrowLeft className="h-8 w-8 rounded-full bg-white stroke-black p-1 duration-200 ease-in group-hover:scale-105" />
-                </button>
                 <div className="flex h-screen items-center justify-center lg:p-4">
-                    <div className="flex h-full w-full flex-col overflow-hidden shadow lg:max-h-[60vh] lg:max-w-4xl lg:flex-row lg:rounded-2xl">
+                    <div className="flex h-full w-full flex-col lg:overflow-hidden shadow lg:max-h-[60vh] lg:max-w-4xl lg:flex-row lg:rounded-2xl">
                         <div className="relative w-full">
                             <img
                                 src={`/storage/${room.image}`}
@@ -49,8 +50,8 @@ function RoomDetails({ title, room }: RoomDetailsProps) {
                                 loading="lazy"
                             />
                         </div>
-                        <div className="relative h-full w-full overflow-y-auto bg-white p-4 text-black">
-                            <div className="h-full w-full overflow-y-auto pb-24">
+                        <div className="relative h-full w-full lg:overflow-y-auto bg-white p-4 text-black">
+                            <div className="h-full w-full lg:overflow-y-auto pb-24">
                                 <h2 className="mb-1 text-3xl font-semibold tracking-tight">
                                     {room.name}
                                 </h2>
@@ -122,7 +123,17 @@ function RoomDetails({ title, room }: RoomDetailsProps) {
                                             Status
                                         </span>
                                         <br />
-                                        <span className={cn("font-medium capitalize px-2 py-1 rounded-full text-xs", (room.status == "available" ? "bg-green-500/10 text-green-600 ring ring-green-600" : (room.status === "unavailable" ? "bg-red-500/10 text-red-600 ring ring-red-600" : "bg-yellow-500/10 text-yellow-600 ring ring-yellow-600")))}>
+                                        <span
+                                            className={cn(
+                                                "rounded-full px-2 py-1 text-xs font-medium capitalize",
+                                                room.status == "available"
+                                                    ? "bg-green-500/10 text-green-600 ring ring-green-600"
+                                                    : room.status ===
+                                                        "unavailable"
+                                                        ? "bg-red-500/10 text-red-600 ring ring-red-600"
+                                                        : "bg-yellow-500/10 text-yellow-600 ring ring-yellow-600",
+                                            )}
+                                        >
                                             {room.status}
                                         </span>
                                     </li>
@@ -164,7 +175,7 @@ function RoomDetails({ title, room }: RoomDetailsProps) {
                             <div className="shadow-t absolute inset-x-0 bottom-0 z-10 flex w-full justify-between gap-4 bg-white/90 p-4 backdrop-blur-sm">
                                 <Link
                                     href={room.slug + "/create"}
-                                    className="w-full rounded-full text-center bg-blue-600 px-4 py-2 font-semibold text-white transition hover:bg-blue-700 lg:px-8 cursor-pointer"
+                                    className="w-full cursor-pointer rounded-full bg-blue-600 px-4 py-2 text-center font-semibold text-white transition hover:bg-blue-700 lg:px-8"
                                 >
                                     Book Now
                                 </Link>
@@ -172,7 +183,7 @@ function RoomDetails({ title, room }: RoomDetailsProps) {
                                     href={`https://wa.me/6281274141926?text=${encodeURI(room.slug)}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="w-full rounded-full text-center border border-blue-500 bg-white px-4 py-2 font-semibold text-blue-600 transition hover:bg-blue-50 lg:px-8 cursor-pointer"
+                                    className="w-full cursor-pointer rounded-full border border-blue-500 bg-white px-4 py-2 text-center font-semibold text-blue-600 transition hover:bg-blue-50 lg:px-8"
                                 >
                                     Consultation
                                 </a>

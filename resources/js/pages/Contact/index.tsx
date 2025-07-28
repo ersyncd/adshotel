@@ -18,7 +18,6 @@ function Contact({ title }: { title: string }) {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
-
         const currentTarget = e.currentTarget as HTMLFormElement;
         const formData = new FormData(currentTarget);
         const data = Object.fromEntries(formData.entries());
@@ -28,20 +27,21 @@ function Contact({ title }: { title: string }) {
         const toastId = toast.loading("Sending message...");
         try {
             console.log(data);
-            const res = await http.post('/contact', data);
+            const res = await http.post("/contact", data);
 
             console.log(res);
             toast.success("Message sent successfully!", { id: toastId });
             currentTarget.reset();
         } catch {
-            toast.error("Failed to send message. Please try again.", { id: toastId });
+            toast.error("Failed to send message. Please try again.", {
+                id: toastId,
+            });
             return;
         } finally {
             setIsLoading(false);
             toast.dismiss(toastId);
         }
-
-    }
+    };
 
     return (
         <>
@@ -50,11 +50,11 @@ function Contact({ title }: { title: string }) {
             <Toaster />
 
             {isLoading && (
-                <div className="absolute w-full min-h-screen bg-black/50 z-50" />
+                <div className="absolute z-50 min-h-screen w-full bg-black/50" />
             )}
 
             <section className="flex h-screen flex-col items-center justify-evenly p-4 pt-16 lg:flex-row">
-                <div className="w-full max-w-xl text-white space-y-2 lg:space-y-6">
+                <div className="w-full max-w-xl space-y-2 text-white lg:space-y-6">
                     <TextAnimate
                         by="character"
                         className="text-center text-2xl lg:text-4xl"
@@ -63,7 +63,7 @@ function Contact({ title }: { title: string }) {
                     </TextAnimate>
                     <TextAnimate
                         by="character"
-                        className="text-center text-xs lg:text-md"
+                        className="lg:text-md text-center text-xs"
                     >
                         contact@arusdigital.id | +62 812-7414-1926
                     </TextAnimate>
@@ -84,7 +84,7 @@ function Contact({ title }: { title: string }) {
                             Name
                         </InputWithBlur>
 
-                        <div className="flex flex-col lg:flex-row w-full space-y-6 lg:space-y-0 lg:space-x-4">
+                        <div className="flex w-full flex-col space-y-6 lg:flex-row lg:space-y-0 lg:space-x-4">
                             <InputWithBlur
                                 type="text"
                                 id="subject"
@@ -155,7 +155,11 @@ function Contact({ title }: { title: string }) {
                             </button>
                         </BlurFade>
                         <div className="text-sm">
-                            Need help? Read our <Link href="/faq" className="text-blue-400">FAQ</Link>.
+                            Need help? Read our{" "}
+                            <Link href="/faq" className="text-blue-400">
+                                FAQ
+                            </Link>
+                            .
                         </div>
                     </form>
                 </div>

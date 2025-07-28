@@ -14,7 +14,13 @@ function About() {
                     About Us
                 </TextAnimate>
                 <p className="text-base text-white/80 md:text-lg">
-                    ADSHotel is your gateway to exceptional hospitality in the heart of the city. We combine modern elegance with warm, personalized service to create memorable experiences for every guest. Whether you're traveling for business, leisure, or a special occasion, our thoughtfully designed spaces and dedicated team ensure your stay is comfortable, convenient, and inspiring.
+                    ADSHotel is your gateway to exceptional hospitality in the
+                    heart of the city. We combine modern elegance with warm,
+                    personalized service to create memorable experiences for
+                    every guest. Whether you're traveling for business, leisure,
+                    or a special occasion, our thoughtfully designed spaces and
+                    dedicated team ensure your stay is comfortable, convenient,
+                    and inspiring.
                 </p>
             </div>
         </section>

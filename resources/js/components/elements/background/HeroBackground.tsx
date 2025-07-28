@@ -17,7 +17,7 @@ export default function HeroBackground({
     brightness = 70,
     contrast = 100,
     opacity = 0.5,
-    preload = false
+    preload = false,
 }: HeroBackgroundProps) {
     const [loaded, setLoaded] = useState(false);
 

@@ -31,8 +31,10 @@ function Rooms({ title }: { title: string }) {
 
     const filteredSortedRooms = useMemo(() => {
         const filtered = roomsData.filter((room) => {
-            return room.name.toLowerCase().includes(debouchedSearchTerm)
-                || room.slug.toLowerCase().includes(debouchedSearchTerm)
+            return (
+                room.name.toLowerCase().includes(debouchedSearchTerm) ||
+                room.slug.toLowerCase().includes(debouchedSearchTerm)
+            );
         });
 
         const sorted = sortingRooms({
@@ -41,7 +43,7 @@ function Rooms({ title }: { title: string }) {
             order: order,
         });
 
-        return sorted
+        return sorted;
     }, [roomsData, debouchedSearchTerm, category, order]);
 
     if (isLoading) return <SuspendLoading />;
@@ -64,25 +66,39 @@ function Rooms({ title }: { title: string }) {
                     <p className="mt-2 text-white/70">
                         Tailored comfort for every type of traveler.
                     </p>
-                    <div className="flex items-center justify-between gap-2 py-4 flex-col lg:flex-row">
-                        <div className="flex w-full lg:max-w-sm items-center gap-2">
-                            <div className="flex gap-4 ring ring-neutral-800 rounded-full px-4 py-2">
+                    <div className="flex flex-col items-center justify-between gap-2 py-4 lg:flex-row">
+                        <div className="flex w-full items-center gap-2 lg:max-w-sm">
+                            <div className="flex gap-4 rounded-full px-4 py-2 ring ring-neutral-800">
                                 <button
                                     type="button"
                                     onClick={() => setCategory("date")}
                                     className="cursor-pointer"
                                 >
-                                    <CalendarDays className={"w-5 h-5 " + (category === "date" ? "stroke-white" : "stroke-neutral-500")} />
+                                    <CalendarDays
+                                        className={
+                                            "h-5 w-5 " +
+                                            (category === "date"
+                                                ? "stroke-white"
+                                                : "stroke-neutral-500")
+                                        }
+                                    />
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => setCategory("capacity")}
                                     className="cursor-pointer"
                                 >
-                                    <Users className={"w-5 h-5 " + (category === "capacity" ? "stroke-white" : "stroke-neutral-500")} />
+                                    <Users
+                                        className={
+                                            "h-5 w-5 " +
+                                            (category === "capacity"
+                                                ? "stroke-white"
+                                                : "stroke-neutral-500")
+                                        }
+                                    />
                                 </button>
                             </div>
-                            <div className="flex gap-4 ring ring-neutral-800 rounded-full px-4 py-2">
+                            <div className="flex gap-4 rounded-full px-4 py-2 ring ring-neutral-800">
                                 <button
                                     type="button"
                                     className="flex cursor-pointer"
@@ -107,16 +123,23 @@ function Rooms({ title }: { title: string }) {
                                 type="search"
                                 id="search-rooms"
                                 name="search-rooms"
-                                className="bg-inherit px-4 py-2 rounded-l-full border-none outline-none ring ring-neutral-800 w-full max-w-md"
+                                className="w-full max-w-md rounded-l-full border-none bg-inherit px-4 py-2 ring ring-neutral-800 outline-none"
                                 placeholder="Search"
                                 onChange={handleSearch}
                             />
-                            <button type="button" className="bg-neutral-800 px-4 py-2 rounded-r-full border-none outline-none ring ring-neutral-800 cursor-pointer">
+                            <button
+                                type="button"
+                                className="cursor-pointer rounded-r-full border-none bg-neutral-800 px-4 py-2 ring ring-neutral-800 outline-none"
+                            >
                                 <Search />
                             </button>
                         </div>
-                        <div className="flex justify-end w-full lg:max-w-sm">
-                            <select name="" id="" className="border-none bg-neutral-950 outline-none px-4 py-2">
+                        <div className="flex w-full justify-end lg:max-w-sm">
+                            <select
+                                name=""
+                                id=""
+                                className="border-none bg-neutral-950 px-4 py-2 outline-none"
+                            >
                                 <option value="standard">standard</option>
                                 <option value="suite">suite</option>
                                 <option value="deluxe">deluxe</option>
@@ -135,9 +158,11 @@ function Rooms({ title }: { title: string }) {
                                     delay={0.4 + 0.2 * (i % 6)}
                                     inView
                                 >
-                                    <div className="absolute flex w-full h-full justify-center items-center z-10 opacity-0 group-hover:opacity-100 duration-200">
+                                    <div className="absolute z-10 flex h-full w-full items-center justify-center opacity-0 duration-200 group-hover:opacity-100">
                                         <div className="flex flex-col text-center">
-                                            <span className="text-4xl font-bold">Booking</span>
+                                            <span className="text-4xl font-bold">
+                                                Booking
+                                            </span>
                                         </div>
                                     </div>
                                     <img

@@ -1,6 +1,7 @@
 import { HeroContent, HeroSection } from "@/components/elements";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { TextAnimate } from "@/components/ui/text-animate";
+import { Link } from "@inertiajs/react";
 
 function Hero() {
     return (
@@ -36,7 +37,7 @@ function Hero() {
                         Experience luxury and comfort at its finest.
                     </TextAnimate>
                     <TextAnimate
-                        className="text-xl font-light text-white lg:text-4xl lg:leading-16"
+                        className="text-md font-light text-white lg:text-4xl lg:leading-16"
                         animation="blurIn"
                         by="word"
                         as="span"
@@ -50,15 +51,18 @@ function Hero() {
                 </div>
 
                 <BlurFade
-                    className="mt-6 flex gap-4"
+                    className="mt-6 flex gap-4 w-full"
                     direction="up"
                     delay={0.8}
                     inView
                 >
-                    <button className="w-fit min-w-34 rounded-full bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow transition hover:bg-blue-700 lg:px-5 lg:py-2">
+                    <Link
+                        href="/rooms"
+                        className="w-full rounded-full bg-blue-600 px-4 py-2 text-center text-sm font-medium text-white shadow transition hover:bg-blue-700 lg:w-fit lg:min-w-34 lg:px-5 lg:py-2"
+                    >
                         Booking
-                    </button>
-                    <button className="w-fit min-w-34 rounded-full border border-white/40 px-4 py-2 text-sm font-medium text-white/90 transition hover:bg-white/10 lg:px-5 lg:py-2">
+                    </Link>
+                    <button className="w-full rounded-full border border-white/40 px-4 py-2 text-center text-sm font-medium text-white/90 transition hover:bg-white/10 lg:w-fit lg:min-w-34 lg:px-5 lg:py-2">
                         Safety Promise
                     </button>
                 </BlurFade>

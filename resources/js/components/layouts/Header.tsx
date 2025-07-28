@@ -44,7 +44,7 @@ export default function Header() {
         <header
             className={cn(
                 "fixed z-50 flex w-full flex-col text-white lg:duration-300",
-                isMobileMenuOpen && isMobile && "bg-black/50",
+                isMobileMenuOpen && isMobile && "bg-black/80",
                 isScroll && !isMobile && "bg-black/20 backdrop-blur-sm",
             )}
         >

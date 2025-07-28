@@ -18,34 +18,36 @@ type Booking = {
     check_out: string;
     status: string;
     notes?: string;
-}
+};
 
 type SelectionRange = {
     startDate: Date;
     endDate: Date;
     key: string;
-}
+};
 
 const fetchBookings = async () => {
     try {
-        const res = await http.get('/bookings');
+        const res = await http.get("/bookings");
         return res;
     } catch (error) {
         console.log(error);
     }
-}
+};
 
 export default function RangeCalendar() {
     const [bookedDates, setBookedDates] = useState<Date[]>([]);
 
     const page = usePage();
 
-    const parseBookedDates = bookedDates.map(dateStr => new Date(dateStr));
+    const parseBookedDates = bookedDates.map((dateStr) => new Date(dateStr));
 
     const getNextAvailableDate = (start: Date, maxCheck = 365): Date => {
         let candidate = new Date(start);
         for (let i = 0; i < maxCheck; i++) {
-            const isBooked = parseBookedDates.some(d => isSameDay(d, candidate));
+            const isBooked = parseBookedDates.some((d) =>
+                isSameDay(d, candidate),
+            );
 
             if (!isBooked) {
                 return candidate;
@@ -69,12 +71,14 @@ export default function RangeCalendar() {
 
         const { startDate, endDate } = selection;
 
-        const isInvalid: boolean = parseBookedDates.some((date: Date) =>
-            date >= startDate && date <= endDate
+        const isInvalid: boolean = parseBookedDates.some(
+            (date: Date) => date >= startDate && date <= endDate,
         );
 
         if (isInvalid) {
-            toast.error("The date range you selected includes dates that are already booked!");
+            toast.error(
+                "The date range you selected includes dates that are already booked!",
+            );
             return;
         }
 
@@ -84,12 +88,16 @@ export default function RangeCalendar() {
     useEffect(() => {
         const getBookings = async () => {
             const getBooks = await fetchBookings();
-            const getRoomId = await http.get('/rooms/' + page.url.split('/')[2])
+            const getRoomId = await http.get(
+                "/rooms/" + page.url.split("/")[2],
+            );
 
             if (getBooks) {
                 const data = getBooks.data;
                 const roomId = getRoomId.data?.id;
-                const roomBookings = data.filter((booking: Booking) => booking.room_id === roomId);
+                const roomBookings = data.filter(
+                    (booking: Booking) => booking.room_id === roomId,
+                );
 
                 const booked = roomBookings.flatMap((booking: Booking) => {
                     const checkIn = new Date(booking.check_in);
@@ -105,15 +113,15 @@ export default function RangeCalendar() {
 
                     return dates;
                 });
-                setBookedDates(booked)
+                setBookedDates(booked);
             }
-        }
+        };
 
         getBookings();
-    }, [])
+    }, []);
 
     return (
-        <div className="w-full flex flex-col-reverse lg:flex-col gap-4">
+        <div className="flex w-full flex-col-reverse gap-4 lg:flex-col">
             <DateRange
                 ranges={[selectionRange]}
                 onChange={handleSelect}
@@ -137,31 +145,41 @@ export default function RangeCalendar() {
                 value={selectionRange.endDate.toDateString()}
             />
 
-            <div className="p-4 rounded-lg bg-neutral-900 border border-neutral-800 shadow-sm text-base">
+            <div className="rounded-lg border border-neutral-800 bg-neutral-900 p-4 text-base shadow-sm">
                 <div className="flex items-center justify-between gap-4">
                     <div className="flex flex-col items-start">
-                        <span className="text-xs text-neutral-500 uppercase font-semibold mb-1">Check-in</span>
-                        <span className="font-medium text-neutral-200 tracking-wide">
-                            {selectionRange.startDate.toLocaleDateString(undefined, {
-                                weekday: "short",
-                                year: "numeric",
-                                month: "short",
-                                day: "numeric",
-                            })}
+                        <span className="mb-1 text-xs font-semibold text-neutral-500 uppercase">
+                            Check-in
+                        </span>
+                        <span className="font-medium tracking-wide text-neutral-200">
+                            {selectionRange.startDate.toLocaleDateString(
+                                undefined,
+                                {
+                                    weekday: "short",
+                                    year: "numeric",
+                                    month: "short",
+                                    day: "numeric",
+                                },
+                            )}
                         </span>
                     </div>
-                    <div className="flex flex-col mx-2 justify-center items-center">
+                    <div className="mx-2 flex flex-col items-center justify-center">
                         <MoveRight />
                     </div>
                     <div className="flex flex-col items-start">
-                        <span className="text-xs text-neutral-500 uppercase font-semibold mb-1">Check-out</span>
-                        <span className="font-medium text-neutral-200 tracking-wide">
-                            {selectionRange.endDate.toLocaleDateString(undefined, {
-                                weekday: "short",
-                                year: "numeric",
-                                month: "short",
-                                day: "numeric",
-                            })}
+                        <span className="mb-1 text-xs font-semibold text-neutral-500 uppercase">
+                            Check-out
+                        </span>
+                        <span className="font-medium tracking-wide text-neutral-200">
+                            {selectionRange.endDate.toLocaleDateString(
+                                undefined,
+                                {
+                                    weekday: "short",
+                                    year: "numeric",
+                                    month: "short",
+                                    day: "numeric",
+                                },
+                            )}
                         </span>
                     </div>
                 </div>
