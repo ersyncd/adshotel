@@ -4,6 +4,9 @@ import { TextAnimate } from "@/components/ui/text-animate";
 import { Link } from "@inertiajs/react";
 
 function Hero() {
+    const handleScroll = () => {
+        window.scrollTo({ top: 800, behavior: "smooth" });
+    };
     return (
         <HeroSection className="flex-col space-y-10 lg:flex-row lg:justify-between lg:px-8">
             <HeroContent className="mt-24 space-y-8 lg:mt-0">
@@ -59,11 +62,15 @@ function Hero() {
                     <Link
                         href="/rooms"
                         className="w-full rounded-full bg-blue-600 px-4 py-2 text-center text-sm font-medium text-white shadow transition hover:bg-blue-700 lg:w-fit lg:min-w-34 lg:px-5 lg:py-2"
+                        prefetch
                     >
                         Booking
                     </Link>
-                    <button className="w-full rounded-full border border-white/40 px-4 py-2 text-center text-sm font-medium text-white/90 transition hover:bg-white/10 lg:w-fit lg:min-w-34 lg:px-5 lg:py-2">
-                        Safety Promise
+                    <button
+                        type="button"
+                        onClick={handleScroll}
+                        className="w-full rounded-full border border-white/40 px-4 py-2 text-center text-sm font-medium text-white/90 transition hover:bg-white/10 lg:w-fit lg:min-w-34 lg:px-5 lg:py-2">
+                        Continue
                     </button>
                 </BlurFade>
             </HeroContent>

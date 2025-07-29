@@ -4,24 +4,60 @@ import { withLayout } from "@/components/layouts/withLayout";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { TextAnimate } from "@/components/ui/text-animate";
 import { useDebounce } from "@/lib/debounce";
-import { getRooms } from "@/services/rooms";
-import { Room } from "@/types/Room";
+import { getRoomsWithPaginate } from "@/services/rooms";
+import { useCurrencyType } from "@/stores/currency";
+import { useCurrencyUtils } from "@/utils/convertCurrency";
 import { sortingRooms } from "@/utils/sorting";
 import { Head, Link } from "@inertiajs/react";
-import { useQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { CalendarDays, MoveDown, MoveUp, Search, Users } from "lucide-react";
 import { useMemo, useState } from "react";
+import { useEffect } from 'react'
+import { useInView } from 'react-intersection-observer'
+
+const LoadMoreTrigger = ({ fetchNextPage, isFetchingNextPage, hasNextPage }: any) => {
+    const { ref, inView } = useInView({
+        triggerOnce: false,
+        rootMargin: '200px',
+    })
+
+    useEffect(() => {
+        if (inView && hasNextPage && !isFetchingNextPage) {
+            fetchNextPage()
+        }
+    }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage])
+
+    return (
+        <div ref={ref} className="py-10 text-center text-white/60">
+            {isFetchingNextPage ? 'Loading more rooms...' : 'Load more...'}
+        </div>
+    )
+}
 
 function Rooms({ title }: { title: string }) {
+    const { convertTo, formatCurrency } = useCurrencyUtils()
     const [order, setOrder] = useState<"asc" | "desc">("desc");
     const [category, setCategory] = useState<"date" | "capacity">("date");
+    const [roomType, setRoomType] = useState<"all" | "standard" | "suite" | "deluxe">("all");
     const [searchTerm, setSearchTerm] = useState<string>("");
     const debouchedSearchTerm = useDebounce(searchTerm, 300);
 
-    const { data: roomsData = [], isLoading } = useQuery<Room[]>({
-        queryKey: ["rooms"],
-        queryFn: getRooms,
-        staleTime: 1000 * 60 * 60,
+    const {
+        data,
+        isLoading,
+        fetchNextPage,
+        hasNextPage,
+        isFetchingNextPage,
+    } = useInfiniteQuery({
+        queryKey: ['rooms'],
+        queryFn: getRoomsWithPaginate,
+        initialPageParam: 1,
+        getNextPageParam: (lastPage) => {
+            if (lastPage.current_page < lastPage.last_page) {
+                return lastPage.current_page + 1;
+            }
+            return undefined;
+        },
     });
 
     const handleSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -30,11 +66,16 @@ function Rooms({ title }: { title: string }) {
     };
 
     const filteredSortedRooms = useMemo(() => {
-        const filtered = roomsData.filter((room) => {
-            return (
+        const allRooms = data?.pages.flatMap((page) => page.data) || [];
+
+        const filtered = allRooms.filter((room) => {
+            const matchesSearch =
                 room.name.toLowerCase().includes(debouchedSearchTerm) ||
-                room.slug.toLowerCase().includes(debouchedSearchTerm)
-            );
+                room.slug.toLowerCase().includes(debouchedSearchTerm);
+
+            const matchesType = roomType == "all" ? true : room.type === roomType;
+
+            return matchesSearch && matchesType;
         });
 
         const sorted = sortingRooms({
@@ -44,7 +85,7 @@ function Rooms({ title }: { title: string }) {
         });
 
         return sorted;
-    }, [roomsData, debouchedSearchTerm, category, order]);
+    }, [data, debouchedSearchTerm, category, order, roomType]);
 
     if (isLoading) return <SuspendLoading />;
 
@@ -136,10 +177,13 @@ function Rooms({ title }: { title: string }) {
                         </div>
                         <div className="flex w-full justify-end lg:max-w-sm">
                             <select
-                                name=""
-                                id=""
+                                name="room-type"
+                                id="room-type"
                                 className="border-none bg-neutral-950 px-4 py-2 outline-none"
+                                value={roomType}
+                                onChange={(e) => setRoomType(e.target.value as "all" | "standard" | "suite" | "deluxe")}
                             >
+                                <option value="all">all</option>
                                 <option value="standard">standard</option>
                                 <option value="suite">suite</option>
                                 <option value="deluxe">deluxe</option>
@@ -147,11 +191,18 @@ function Rooms({ title }: { title: string }) {
                         </div>
                     </div>
                 </div>
+                {
+                    !filteredSortedRooms.length && (
+                        <div className="text-center">
+                            No Items
+                        </div>
+                    )
+                }
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
                     {filteredSortedRooms.map((room, i) => {
                         const roomSlug: string = room.slug;
                         return (
-                            <Link key={i} href={"/rooms/" + roomSlug}>
+                            <Link key={i} href={"/rooms/" + roomSlug} prefetch cacheFor="5s">
                                 <BlurFade
                                     className="group relative overflow-hidden rounded-lg shadow-lg"
                                     direction="up"
@@ -178,14 +229,20 @@ function Rooms({ title }: { title: string }) {
                                             {room.name}
                                         </h3>
                                         <p className="text-sm text-white/80">
-                                            From $
-                                            {(room.price / 16000).toFixed(2)}
+                                            From {convertTo(room.price)}
                                         </p>
                                     </div>
                                 </BlurFade>
                             </Link>
                         );
                     })}
+                    {hasNextPage && (
+                        <LoadMoreTrigger
+                            fetchNextPage={fetchNextPage}
+                            isFetchingNextPage={isFetchingNextPage}
+                            hasNextPage={hasNextPage}
+                        />
+                    )}
                 </div>
             </section>
         </>

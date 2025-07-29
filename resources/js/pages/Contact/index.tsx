@@ -53,8 +53,8 @@ function Contact({ title }: { title: string }) {
                 <div className="absolute z-50 min-h-screen w-full bg-black/50" />
             )}
 
-            <section className="flex h-screen flex-col items-center justify-evenly p-4 pt-16 lg:flex-row">
-                <div className="w-full max-w-xl space-y-2 text-white lg:space-y-6">
+            <section className="flex min-h-screen flex-col items-center justify-evenly p-4 pt-24 lg:flex-row">
+                <div className="w-full max-w-xl space-y-2 text-white lg:space-y-6 mb-4">
                     <TextAnimate
                         by="character"
                         className="text-center text-2xl lg:text-4xl"
@@ -156,7 +156,7 @@ function Contact({ title }: { title: string }) {
                         </BlurFade>
                         <div className="text-sm">
                             Need help? Read our{" "}
-                            <Link href="/faq" className="text-blue-400">
+                            <Link prefetch cacheFor="10s" href="/faq" className="text-blue-400">
                                 FAQ
                             </Link>
                             .

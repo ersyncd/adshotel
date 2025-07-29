@@ -100,9 +100,10 @@
                     <li><span class="label">Jumlah Tamu:</span> {{ $booking->room->capacity }}</li>
                 @endif
                 @if (isset($booking->room->price))
-                    <li><span class="label">Harga:</span> Rp. {{ $booking->room->price }}/malam</li>
-                    <li><span class="label">Total:</span> Rp. {{ $booking->total_price }} - ({{ $booking->nights }}
-                        malam)</li>
+                    <li><span class="label">Harga:</span> Rp.
+                        {{ number_format($booking->room->price, 0, ',', '.') }}/malam</li>
+                    <li><span class="label">Total:</span> Rp. {{ number_format($booking->total_price, 0, ',', '.') }}
+                        ({{ $booking->nights }} malam)</li>
                 @endif
             </ul>
             <div class="message">

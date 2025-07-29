@@ -2,8 +2,14 @@ import http from "@/lib/http";
 import { Room } from "@/types/Room";
 
 const getRooms = async (): Promise<Room[]> => {
-    const { data }: { data: Room[] } = await http.get("/rooms");
-    return data;
+    const { data } = await http.get("/rooms");
+    return data.data;
 };
 
-export { getRooms };
+const getRoomsWithPaginate = async ({ pageParam = 1 }) => {
+    const { data } = await http.get(`/rooms?page=${pageParam}`);
+    return data.data;
+};
+
+
+export { getRooms, getRoomsWithPaginate };

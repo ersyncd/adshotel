@@ -41,22 +41,22 @@ function Footer() {
                     <h3 className="mb-3 text-lg font-semibold">Navigations</h3>
                     <ul className="space-y-2 text-sm text-neutral-300">
                         <li>
-                            <a href="/" className="hover:underline">
+                            <Link prefetch cacheFor="10s" href="/" className="hover:underline">
                                 Home
-                            </a>
+                            </Link>
                         </li>
                         <li>
-                            <a href="/rooms" className="hover:underline">
+                            <Link prefetch cacheFor="10s" href="/rooms" className="hover:underline">
                                 Rooms
-                            </a>
+                            </Link>
                         </li>
                         <li>
-                            <a href="/contact" className="hover:underline">
+                            <Link prefetch cacheFor="10s" href="/contact" className="hover:underline">
                                 Contact
-                            </a>
+                            </Link>
                         </li>
                         <li>
-                            <Link href="/faq" className="hover:underline">
+                            <Link prefetch cacheFor="10s" href="/faq" className="hover:underline">
                                 FAQ
                             </Link>
                         </li>

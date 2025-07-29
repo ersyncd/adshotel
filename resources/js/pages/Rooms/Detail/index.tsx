@@ -3,6 +3,7 @@ import MainLayout from "@/components/layouts/MainLayout";
 import { withLayout } from "@/components/layouts/withLayout";
 import { cn } from "@/lib/utils";
 import { Room } from "@/types/Room";
+import { useCurrencyUtils } from "@/utils/convertCurrency";
 import { Head, Link } from "@inertiajs/react";
 import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
@@ -14,6 +15,7 @@ type RoomDetailsProps = {
 
 function RoomDetails({ title, room }: RoomDetailsProps) {
     const [isMore, setIsMore] = useState(false);
+    const { convertTo } = useCurrencyUtils()
 
     return (
         <>
@@ -143,7 +145,7 @@ function RoomDetails({ title, room }: RoomDetailsProps) {
                                         </span>
                                         <br />
                                         <span className="font-medium text-green-600">
-                                            ${(room.price / 16000).toFixed(2)}
+                                            {convertTo(room.price)}
                                         </span>
                                     </li>
                                 </ul>
@@ -174,13 +176,14 @@ function RoomDetails({ title, room }: RoomDetailsProps) {
 
                             <div className="shadow-t absolute inset-x-0 bottom-0 z-10 flex w-full justify-between gap-4 bg-white/90 p-4 backdrop-blur-sm">
                                 <Link
+                                    prefetch
                                     href={room.slug + "/create"}
                                     className="w-full cursor-pointer rounded-full bg-blue-600 px-4 py-2 text-center font-semibold text-white transition hover:bg-blue-700 lg:px-8"
                                 >
                                     Book Now
                                 </Link>
                                 <a
-                                    href={`https://wa.me/6281274141926?text=${encodeURI(room.slug)}`}
+                                    href={`https://wa.me/6281274141926?text=${encodeURI(`Hello, I would like to consult about the room: ${room.name}`)}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="w-full cursor-pointer rounded-full border border-blue-500 bg-white px-4 py-2 text-center font-semibold text-blue-600 transition hover:bg-blue-50 lg:px-8"

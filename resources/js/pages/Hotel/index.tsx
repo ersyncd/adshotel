@@ -1,15 +1,14 @@
 import MainLayout from "@/components/layouts/MainLayout";
 import SuspendLoading from "@/components/elements/SuspendLoading";
-import { Head } from "@inertiajs/react";
+import { Head, WhenVisible } from "@inertiajs/react";
 import { HeroBackground } from "@/components/elements/background";
 import { withLayout } from "@/components/layouts/withLayout";
 import { lazy, Suspense } from "react";
-
-const Hero = lazy(() => import("./Hero"));
-const Galleries = lazy(() => import("./Galleries"));
-const Testimonial = lazy(() => import("./Testimonial"));
-const MembershipCTA = lazy(() => import("@/components/elements/MembershipCTA"));
-const InfoList = lazy(() => import("./InfoList"));
+import Hero from "./Hero";
+import Galleries from "./Galleries";
+import Testimonial from "./Testimonial";
+import MembershipCTA from "@/components/elements/MembershipCTA";
+import InfoList from "./InfoList";
 
 function Hotel({ title }: { title: string }) {
     return (
@@ -17,13 +16,19 @@ function Hotel({ title }: { title: string }) {
             <Head title={title} />
             <HeroBackground url="/images/hero2.webp" brightness={50} />
 
-            <Suspense fallback={<SuspendLoading />}>
-                <Hero />
+            <Hero />
+            <WhenVisible fallback={<div className="w-full h-4"></div>} data="hotel">
                 <Galleries />
+            </WhenVisible>
+            <WhenVisible fallback={<div className="w-full h-4"></div>} data="hotel">
                 <Testimonial />
+            </WhenVisible>
+            <WhenVisible fallback={<div className="w-full h-4"></div>} data="hotel">
                 <MembershipCTA />
+            </WhenVisible>
+            <WhenVisible fallback={<div className="w-full h-4"></div>} data="hotel">
                 <InfoList />
-            </Suspense>
+            </WhenVisible>
         </>
     );
 }

@@ -4,11 +4,13 @@ import { Link } from "@inertiajs/react";
 import { Menu, X } from "lucide-react";
 import useIsMobile from "@/lib/use-media";
 import { cn } from "@/lib/utils";
+import { useCurrencyType } from "@/stores/currency";
 
 export default function Header() {
     const isMobile = useIsMobile();
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isScroll, setIsScroll] = useState(false);
+    const { currency, setCurrency } = useCurrencyType();
 
     useEffect(() => {
         if (isMobileMenuOpen) {
@@ -23,6 +25,9 @@ export default function Header() {
     }, [isMobileMenuOpen]);
 
     useEffect(() => {
+        const getCurrency = localStorage.getItem('currency') as | 'usd' | 'idr';
+        setCurrency(getCurrency);
+
         const handleScroll = () => {
             const scrollY = window.scrollY;
 
@@ -39,6 +44,14 @@ export default function Header() {
             window.removeEventListener("scroll", handleScroll);
         };
     }, []);
+
+    const handleCurrencyClick = (currency: 'usd' | 'idr') => {
+        setCurrency(currency);
+    };
+
+    useEffect(() => {
+        localStorage.setItem("currency", currency);
+    }, [currency]);
 
     return (
         <header
@@ -82,6 +95,7 @@ export default function Header() {
                             <NavLink
                                 href="/"
                                 onClick={() => setIsMobileMenuOpen(false)}
+                                prefetch
                             >
                                 Home
                             </NavLink>
@@ -90,6 +104,7 @@ export default function Header() {
                             <NavLink
                                 href="/hotel"
                                 onClick={() => setIsMobileMenuOpen(false)}
+                                prefetch
                             >
                                 Hotel
                             </NavLink>
@@ -98,6 +113,7 @@ export default function Header() {
                             <NavLink
                                 href="/rooms"
                                 onClick={() => setIsMobileMenuOpen(false)}
+                                prefetch
                             >
                                 Rooms
                             </NavLink>
@@ -106,6 +122,7 @@ export default function Header() {
                             <NavLink
                                 href="/contact"
                                 onClick={() => setIsMobileMenuOpen(false)}
+                                prefetch
                             >
                                 Contact
                             </NavLink>
@@ -123,6 +140,36 @@ export default function Header() {
                 </nav>
 
                 <div className="ml-auto hidden w-full max-w-sm justify-end gap-4 lg:flex">
+                    <div className="flex items-center gap-2">
+                        <button
+                            className={cn(
+                                "rounded-full px-3 py-1 text-sm border-2",
+                                "transition-colors duration-200",
+                                "border-white",
+                                "text-white",
+                                "hover:bg-white hover:text-black",
+                                currency === "usd" && "bg-white text-black"
+                            )}
+                            type="button"
+                            onClick={() => handleCurrencyClick("usd")}
+                        >
+                            USD
+                        </button>
+                        <button
+                            className={cn(
+                                "rounded-full px-3 py-1 text-sm border-2",
+                                "transition-colors duration-200",
+                                "border-white",
+                                "text-white",
+                                "hover:bg-white hover:text-black",
+                                currency === "idr" && "bg-white text-black"
+                            )}
+                            type="button"
+                            onClick={() => handleCurrencyClick("idr")}
+                        >
+                            IDR
+                        </button>
+                    </div>
                     <Link
                         href="/login"
                         className="min-w-28 rounded-full border-2 border-white px-4 py-2 text-center text-sm"

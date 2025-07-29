@@ -9,9 +9,11 @@ import { useState } from "react";
 import http from "@/lib/http";
 import toast, { Toaster } from "react-hot-toast";
 import { isAxiosError } from "axios";
+import { useCurrencyUtils } from "@/utils/convertCurrency";
 
 function Edit({ title, room }: { title: string; room: Room }) {
     const [isLoading, setIsLoading] = useState<boolean>(false);
+    const { convertTo } = useCurrencyUtils();
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -28,8 +30,8 @@ function Edit({ title, room }: { title: string; room: Room }) {
                 error: (error) => {
                     if (isAxiosError(error) && error.response?.data) {
                         const resData = error.response.data;
-                        if (resData.error) return `Error: ${resData.error}`;
-                        if (resData.message) return `Error: ${resData.message}`;
+                        if (resData.error) return `${resData.error}`;
+                        if (resData.message) return `${resData.message}`;
                     }
                     return "An unknown error occurred.";
                 },
@@ -74,7 +76,7 @@ function Edit({ title, room }: { title: string; room: Room }) {
                         </h2>
                         <div className="flex justify-center gap-2">
                             <span className="text-base text-green-600">
-                                ${(room.price / 16000).toFixed(2)}
+                                {convertTo(room.price)}
                             </span>
                         </div>
                         <div className="mb-4 w-full p-4">
@@ -109,12 +111,12 @@ function Edit({ title, room }: { title: string; room: Room }) {
                             </div>
                         </div>
                         <div className="flex flex-col items-center justify-center gap-4 px-4 lg:flex-row">
-                            <button
+                            {/* <button
                                 type="button"
                                 className="w-full cursor-pointer rounded-xl bg-green-600 px-4 py-2 font-semibold text-nowrap duration-200 hover:bg-green-500 hover:px-6 lg:w-fit"
                             >
                                 Check Availability
-                            </button>
+                            </button> */}
                             <button
                                 type="submit"
                                 className="w-full cursor-pointer rounded-xl bg-neutral-900 px-4 py-2 font-semibold text-nowrap duration-200 hover:bg-neutral-800 hover:px-6"

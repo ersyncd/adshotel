@@ -1,17 +1,16 @@
 import SuspendLoading from "@/components/elements/SuspendLoading";
 import MainLayout from "@/components/layouts/MainLayout";
 import { Suspense, lazy } from "react";
-import { Head } from "@inertiajs/react";
+import { Head, WhenVisible } from "@inertiajs/react";
 import { HeroBackground } from "@/components/elements/background";
 import { withLayout } from "@/components/layouts/withLayout";
 import { HeroWrapper } from "@/components/elements";
-
-const Hero = lazy(() => import("./Hero"));
-const About = lazy(() => import("./About"));
-const SignatureServices = lazy(() => import("./SignatureServices"));
-const Rooms = lazy(() => import("./Rooms"));
-const MembershipCTA = lazy(() => import("@/components/elements/MembershipCTA"));
-const FindUs = lazy(() => import("./FindUs"));
+import Hero from "./Hero";
+import About from "./About";
+import SignatureServices from "./SignatureServices";
+import Rooms from "./Rooms";
+import MembershipCTA from "@/components/elements/MembershipCTA";
+import FindUs from "./FindUs";
 
 function Home({ title }: { title: string }) {
     return (
@@ -19,16 +18,24 @@ function Home({ title }: { title: string }) {
             <Head title={title} />
             <HeroBackground url="/images/hero.webp" brightness={50} preload />
 
-            <Suspense fallback={<SuspendLoading />}>
-                <HeroWrapper>
-                    <Hero />
+            <HeroWrapper>
+                <Hero />
+                <WhenVisible fallback={<div className="w-full h-4"></div>} data="home">
                     <About />
+                </WhenVisible>
+                <WhenVisible fallback={<div className="w-full h-4"></div>} data="home">
                     <SignatureServices />
+                </WhenVisible>
+                <WhenVisible fallback={<div className="w-full h-4"></div>} data="home">
                     <Rooms />
+                </WhenVisible>
+                <WhenVisible fallback={<div className="w-full h-4"></div>} data="home">
                     <MembershipCTA />
+                </WhenVisible>
+                <WhenVisible fallback={<div className="w-full h-4"></div>} data="home">
                     <FindUs />
-                </HeroWrapper>
-            </Suspense>
+                </WhenVisible>
+            </HeroWrapper>
         </>
     );
 }
