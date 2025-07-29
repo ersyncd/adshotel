@@ -97,8 +97,8 @@ ADSHotel adalah sistem manajemen hotel modern yang dibangun dengan teknologi mod
 
 ### 1. Guest Flow (Frontend)
 ```
-🔍 Browse Rooms → 📋 Select Room → 📅 Choose Dates → 
-✍️ Fill Form → 📧 Submit Booking → ✅ Confirmation Email
+🔍 Search Rooms → 📋 Select Room → 📅 Booking Rooms → 
+✍️ Fill Form and Choose Dates → 📧 Submit Booking → ✅ Confirmation Email
 ```
 
 **Detail Proses:**
@@ -110,14 +110,12 @@ ADSHotel adalah sistem manajemen hotel modern yang dibangun dengan teknologi mod
    - Email
    - Tanggal check-in
    - Tanggal check-out
-   - Catatan khusus (opsional)
-5. **Validation**: System validasi form dan ketersediaan
 6. **Confirmation**: Email konfirmasi dikirim ke tamu
 
 ### 2. Admin Flow (Backend)
 ```
-📬 Receive Booking → 👀 Review Details → ✅/❌ Approve/Reject → 
-📧 Send Notification → 📊 Update Status → 📈 Generate Reports
+📬 Receive Booking → 👀 Review Details → ✅/❌ Approve/Reject 
+ 
 ```
 
 **Detail Proses:**
@@ -136,8 +134,8 @@ ADSHotel adalah sistem manajemen hotel modern yang dibangun dengan teknologi mod
 ## 🛠️ Instalasi dan Setup
 
 ### Prerequisites
-- PHP 8.2+
-- Node.js 18+
+- PHP 8.3+
+- Node.js 20+
 - Composer
 - NPM/Yarn
 
@@ -145,7 +143,7 @@ ADSHotel adalah sistem manajemen hotel modern yang dibangun dengan teknologi mod
 
 1. **Clone Repository**
 ```bash
-git clone <repository-url>
+git clone https://github.com/revxcode/adshotel.git
 cd ADSHotel
 ```
 
@@ -226,7 +224,7 @@ ADSHotel/
 ### Design System
 - **Modern Glassmorphism**: Efek blur dan transparansi
 - **Dark Theme**: Tema gelap yang elegan
-- **Responsive Design**: Optimal di semua perangkat
+- **Responsive Design**: Optimal di Desktop and Mobile
 - **Smooth Animations**: Menggunakan Framer Motion
 - **Micro Interactions**: Detail interaksi yang halus
 
@@ -235,14 +233,12 @@ ADSHotel/
 - **Lazy Loading**: Optimasi loading gambar
 - **Code Splitting**: Bundle splitting otomatis
 - **Caching Strategy**: Optimal caching implementation
+- **Pre Fetching**: Fetching Strategy
 
 ## 🔒 Keamanan
 
 - **CSRF Protection**: Laravel CSRF middleware
 - **SQL Injection Prevention**: Eloquent ORM
-- **XSS Protection**: Input sanitization
-- **File Upload Security**: Restricted file types
-- **Rate Limiting**: API rate limiting
 
 ## 📧 Email Configuration
 
@@ -262,7 +258,7 @@ MAIL_FROM_NAME="ADS Hotel"
 ## 🚀 Production Deployment
 
 ### Server Requirements
-- PHP 8.2+ dengan extensions: BCMath, Ctype, Fileinfo, JSON, Mbstring, OpenSSL, PDO, Tokenizer, XML
+- PHP 8.3+ dengan extensions: BCMath, Ctype, Fileinfo, JSON, Mbstring, OpenSSL, PDO, Tokenizer, XML
 - Web server (Apache/Nginx)
 - MySQL/PostgreSQL untuk production
 - Node.js untuk asset building
