@@ -1,6 +1,10 @@
 # ADSHotel - Modern Hotel Management System
 
 <p align="center">
+    <img src="./image.webp" alt="ADSHotel Banner" width="800" />
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Laravel-12-red?style=for-the-badge&logo=laravel" alt="Laravel 12">
   <img src="https://img.shields.io/badge/React-19-blue?style=for-the-badge&logo=react" alt="React 19">
   <img src="https://img.shields.io/badge/TypeScript-5.8-blue?style=for-the-badge&logo=typescript" alt="TypeScript">
